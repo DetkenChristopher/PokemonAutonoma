@@ -1,0 +1,31 @@
+﻿@model PokemonAutonoma.Models.Pokemon
+
+<div class="container text-center">
+    <h1 class="text-capitalize">@Model.Name</h1>
+    <div class="row">
+        <div class="col-md-6">
+            <img src="@Model.Sprites.front_default" alt="@Model.Name" class="img-fluid" />
+        </div>
+        <div class="col-md-6 text-start">
+            <p><strong>Altura:</strong> @Model.Height dm</p>
+            <p><strong>Peso:</strong> @Model.Weight hg</p>
+            <p>
+                <strong>Tipos:</strong>
+                @foreach (var tipo in Model.Types)
+                {
+                    @tipo.type.name
+                    @if (tipo != Model.Types.Last())
+                    {
+                        <text>, </text>
+                    }
+                }
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary mt-3">
+                Volver al listado
+            </a>
+        </div>
+    </div>
+</div>

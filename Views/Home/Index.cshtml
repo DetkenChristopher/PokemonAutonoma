@@ -1,0 +1,60 @@
+﻿@model List<PokemonAutonoma.Models.Pokemon>
+
+<div class="container-fluid text-center">
+    <h1>Listado de Pokémons</h1>
+
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+        @foreach (var pokemon in Model)
+        {
+            <div class="card h-100" style="width: 18rem;">
+                <img src="@pokemon.Sprites.front_default"
+                     class="card-img-top img-fluid p-3"
+                     alt="@pokemon.Name"
+                     style="height: 200px; object-fit: contain; margin:auto">
+
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <h5 class="card-title text-truncate">@pokemon.Name</h5>
+
+                    <p class="mb-1"><strong>Altura:</strong> @pokemon.Height dm</p>
+                    <p class="mb-1"><strong>Peso:</strong> @pokemon.Weight hg</p>
+                    <p class="mb-1">
+                        <strong>Tipos:</strong>
+                        @foreach (var tipo in pokemon.Types)
+                        {
+                            @tipo.type.name
+                            @if (tipo != pokemon.Types.Last())
+                            {
+                                <text>, </text>
+                            }
+                        }
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Details"
+                       asp-route-id="@pokemon.Id"
+                       class="btn btn-primary mt-auto">
+                        Ver detalles
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <nav aria-label="Page navigation example" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item">
+                <a class="page-link" href="#" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
